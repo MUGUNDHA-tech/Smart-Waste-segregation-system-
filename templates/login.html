@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Login | Waste System</title>
+<style>
+body{font-family:Arial;background:#f0f0f0;text-align:center;}
+.form-box{margin-top:100px;padding:20px;background:#fff;width:300px;margin:auto;border-radius:10px;}
+input{width:90%;padding:10px;margin:10px;}
+button{padding:10px 20px;background:green;color:#fff;border:none;border-radius:5px;}
+a{color:blue;}
+</style>
+</head>
+<body>
+<div class="form-box">
+<h2>Login</h2>
+<form method="POST">
+<input type="text" name="username" placeholder="Enter Username" required><br>
+<input type="password" name="password" placeholder="Enter Password" required><br>
+<button type="submit">Login</button>
+</form>
+<br>
+<h4>New User?</h4>
+<a href="/signup">Create an account</a>
+<br><br>
+<p style="color:red">{{message}}</p>
+</div>
+</body>
+</html>

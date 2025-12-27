@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Waste Dashboard</title>
+    <style>
+        body { font-family: Arial; background: #E8F6F3; text-align: center; }
+        h1 { color: #0E6655; }
+        .count-box {
+            display: inline-block;
+            background: #D1F2EB;
+            padding: 15px 30px;
+            margin: 10px;
+            border-radius: 8px;
+            font-size: 22px;
+            font-weight: bold;
+        }
+        table {
+            width: 60%; margin: auto; border-collapse: collapse;
+        }
+        th, td { border: 1px solid black; padding: 10px; }
+        th { background: #117864; color: white; }
+        td { background: #D5F5E3; }
+        .button {
+            background: #CB4335; color: white; padding: 10px 20px;
+            border: none; border-radius: 5px; cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<h1>♻ Smart Waste Detection Dashboard</h1>
+<h2>📌 Current Status: <b>{{ message }}</b></h2>
+
+<div class="count-box">DRY: {{ counter.DRY }}</div>
+<div class="count-box">METAL: {{ counter.METAL }}</div>
+<div class="count-box">EMPTY: {{ counter.EMPTY }}</div>
+
+<br><br>
+<a href="/reset"><button class="button">Reset Counters</button></a>
+
+<br><br><hr>
+
+<h2>📜 Detection History</h2>
+<table>
+<tr><th>Waste Type</th><th>Date & Time</th></tr>
+
+{% for entry in data %}
+<tr>
+<td>{{ entry["WasteType"] }}</td>
+<td>{{ entry["Time"] }}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+</body>
+</html>

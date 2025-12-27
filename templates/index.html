@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Smart Waste Segregation</title>
+  <style>
+    body { font-family: Arial; background-color: #dff6ff; margin: 0; }
+
+    /* NAVBAR */
+    .navbar {
+      background: #003865; color: white; padding: 15px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .navbar h1 { margin: 0; }
+    .navbar a {
+      color: white; font-size: 18px; text-decoration: none;
+      background: #025ca8; padding: 8px 15px; border-radius: 8px;
+    }
+    .navbar a:hover { background: #013b6f; }
+
+    /* PAGE CONTENT */
+    h2, h1 { text-align: center; color: #003865; }
+    .box {
+      background: white; padding: 20px; font-size: 25px;
+      margin: 20px auto; border-radius: 15px; width: 50%;
+      border: 3px solid #003865; text-align: center;
+    }
+    table { border-collapse: collapse; margin: 20px auto; width: 60%; }
+    th, td { border: 1px solid #003865; padding: 10px; text-align: center; }
+    th { background-color: #003865; color: white; }
+
+    button {
+      padding: 10px 20px; font-size: 18px; background: red; color: white; border: none;
+      border-radius: 10px; cursor: pointer; margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR WITH LOGOUT -->
+<div class="navbar">
+  <h1>SMART WASTE SEGREGATION SYSTEM</h1>
+  <a href="/logout">Logout</a>
+</div>
+
+<div class="box">
+  Latest Detection: <br><br>
+  <b style="color:green;">{{ message }}</b>
+</div>
+
+<h2>Waste Count Summary</h2>
+<table>
+  <tr><th>Waste Type</th><th>Count</th></tr>
+  <tr><td>Dry Waste</td><td>{{ counter["DRY"] }}</td></tr>
+  <tr><td>Metal Waste</td><td>{{ counter["METAL"] }}</td></tr>
+</table>
+
+<h2>Detection History</h2>
+<table>
+  <tr><th>Waste Type</th><th>Time</th></tr>
+  {% for entry in data %}
+    <tr>
+      <td>{{ entry["type"] }}</td>
+      <td>{{ entry["time"] }}</td>
+    </tr>
+  {% endfor %}
+</table>
+
+<a href="/reset"><button>RESET DATA</button></a>
+<br>
+<a href="/export"><button style="background:green;">EXPORT EXCEL</button></a>
+
+
+</body>
+</html>
